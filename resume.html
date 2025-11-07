@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --primary-color: #0F2940; /* Dark blue */
+        --accent-color: #3f87c9; /* Lighter blue */
+        --text-color: #333;
+        --light-gray: #f9f9f9;
+        --border-color: #eee;
+    }
+
+    body {
+        font-family: 'Roboto', sans-serif; /* A slightly more readable body font */
+        margin: 0;
+        padding: 0;
+        background: #e9eef2; /* Lighter background for the page */
+        line-height: 1.6;
+        color: var(--text-color);
+    }
+
+    .resume-container {
+        max-width: 960px; /* Slightly wider */
+        margin: 40px auto;
+        display: flex;
+        background: #fff;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1); /* More pronounced shadow */
+        border-radius: 8px; /* Slightly rounded corners */
+        overflow: hidden; /* Ensures shadow and border-radius work correctly */
+    }
+
+    .sidebar {
+        width: 30%; /* Adjust width for better balance */
+        background: var(--primary-color);
+        color: white;
+        padding: 30px 25px; /* More padding */
+        display: flex; /* Use flex for internal layout */
+        flex-direction: column;
+        align-items: center; /* Center content horizontally */
+        text-align: center; /* Center text */
+    }
+
+    .sidebar img {
+        width: 140px; /* Slightly larger image */
+        height: 140px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid rgba(255,255,255,0.2); /* Subtle border around photo */
+        margin-bottom: 25px; /* More space below photo */
+    }
+
+    .sidebar h3 {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 600;
+        font-size: 1.1em;
+        border-bottom: 1px solid rgba(255,255,255,0.4); /* Slightly softer border */
+        padding-bottom: 8px; /* More padding below border */
+        margin-top: 25px; /* Space above each section title */
+        margin-bottom: 15px; /* Space below each section title */
+        width: 100%; /* Ensure border spans full width */
+        text-align: left; /* Align section titles to left */
+        color: var(--accent-color); /* Highlight sidebar titles */
+    }
+
+    .sidebar ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        width: 100%; /* Ensure lists span full width */
+        text-align: left; /* Align list items to left */
+    }
+    .sidebar ul li {
+        margin: 8px 0; /* More vertical spacing */
+        font-size: 0.95em;
+        display: flex; /* For icon alignment */
+        align-items: center;
+        word-break: break-word; /* Prevents long text from overflowing */
+    }
+    .sidebar ul li:last-child { margin-bottom: 0; }
+
+    /* Icons for sidebar items */
+    .sidebar ul li::before {
+        /* Using a regular font for 'icons' - you might want to use Font Awesome or similar for real icons */
+        margin-right: 8px;
+        color: rgba(255,255,255,0.7);
+    }
+    /* IMPORTANT: The content for these pseudo-elements needs to be set in JS */
+    /* #phone::before { content: '📞'; } */
+    /* #email::before { content: '✉️'; } */
+    /* #location::before { content: '📍'; } */
+
+    .sidebar p {
+        margin: 5px 0; /* Adjust spacing for text blocks in sidebar */
+        font-size: 0.95em;
+        text-align: left;
+        word-break: break-word;
+    }
+
+    .content {
+        width: 70%; /* Adjust width */
+        padding: 30px 40px; /* More padding for content */
+        box-sizing: border-box; /* Include padding in width */
+    }
+
+    .content .header-name {
+        margin: 0 0 5px 0;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 2.4em; /* Larger name */
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--primary-color);
+        letter-spacing: 1px;
+        word-break: break-word;
+    }
+
+    .content .header-title {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1.2em;
+        font-weight: 500;
+        color: var(--accent-color);
+        margin-bottom: 30px; /* More space below title */
+        display: block;
+        word-break: break-word;
+    }
+
+    .section {
+        margin-bottom: 30px; /* More space between sections */
+    }
+
+    .section h2 {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 600;
+        font-size: 1.3em;
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: 8px;
+        color: var(--primary-color);
+        margin-bottom: 15px; /* More space below section title */
+    }
+
+    .section p, .section ul {
+        margin-bottom: 1em;
+        word-break: break-word;
+    }
+
+    .section ul {
+        list-style: disc; /* Standard bullet points */
+        padding-left: 20px;
+        margin-top: 5px;
+    }
+
+    .section ul li {
+        margin-bottom: 5px;
+    }
+
+    /* Specific styling for Experience/Projects items */
+    .section .item-title {
+        font-weight: 600;
+        color: var(--primary-color);
+        margin-bottom: 5px;
+        font-size: 1.05em;
+    }
+    .section .item-subtitle {
+        font-style: italic;
+        color: #555;
+        margin-bottom: 10px;
+        font-size: 0.95em;
+    }
+    .section .item-description {
+        margin-bottom: 15px; /* Space after each item's description */
+    }
+    /* Ensure no extra margin for last section item */
+    .section .item-description:last-child {
+        margin-bottom: 0;
+    }
+
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .resume-container {
+            flex-direction: column;
+            margin: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .sidebar, .content {
+            width: 100%;
+            padding: 20px;
+        }
+        .sidebar {
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .content .header-name {
+            font-size: 2em;
+        }
+    }
+
+    @media print {
+        body {
+            background: none;
+        }
+        .resume-container {
+            margin: 0;
+            box-shadow: none;
+            border-radius: 0;
+            width: 100%;
+            max-width: none;
+        }
+        .sidebar, .content {
+            padding: 15px; /* Reduce padding for print */
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="resume-container">
+
+    <div class="sidebar">
+        <img id="photo" src="">
+        
+        <h3>CONTACT</h3>
+        <ul>
+            <li id="phone"></li>
+            <li id="email"></li>
+            <li id="location"></li>
+        </ul>
+
+        <h3>EDUCATION</h3>
+        <div id="education"></div>
+
+        <h3>SKILLS</h3>
+        <ul id="skills"></ul>
+    </div>
+
+    <div class="content">
+        <h1 id="name" class="header-name"></h1>
+        <span id="title" class="header-title"></span>
+
+        <div class="section">
+            <h2>PROFILE</h2>
+            <p id="summary"></p>
+        </div>
+
+        <div class="section">
+            <h2>WORK EXPERIENCE</h2>
+            <div id="experience"></div>
+        </div>
+
+        <div class="section">
+            <h2>PROJECTS</h2>
+            <div id="projects"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Read data from localStorage
+const storedData = localStorage.getItem("resumeData");
+const storedPhoto = localStorage.getItem("resumePhoto");
+
+let data = {};
+if (storedData) {
+    data = JSON.parse(storedData);
+}
+
+// Fill template
+document.getElementById("name").textContent = data.full_name || '';
+document.getElementById("title").textContent = data.title || '';
+// Use the stored photo, or a placeholder if none
+document.getElementById("photo").src = storedPhoto || "https://via.placeholder.com/140";
+document.getElementById("summary").textContent = data.summary || '';
+
+// --- Contact Info ---
+document.getElementById("phone").textContent = data.phone || '';
+document.getElementById("email").textContent = data.email || '';
+document.getElementById("location").textContent = data.location || '';
+
+// Add icons via JS for robustness
+if(data.phone) document.getElementById("phone").prepend("📞 ");
+if(data.email) document.getElementById("email").prepend("✉️ ");
+if(data.location) document.getElementById("location").prepend("📍 ");
+
+
+// Helper function to format multi-line text with optional title/subtitle/description
+function formatSectionItems(text, useAdvancedFormat = false, isEducation = false) {
+    if (!text) return ''; // Handle empty text gracefully
+    const items = text.split("|").map(item => item.trim()).filter(item => item !== '');
+
+    return items.map(item => {
+        const parts = item.split("::").map(p => p.trim());
+
+        if (useAdvancedFormat) {
+            const title = parts[0] || '';
+            const subtitle = parts[1] || '';
+            let descriptionHtml = '';
+
+            if (parts.length > 2 && parts[2]) {
+                const descriptions = parts[2].split(';').map(d => d.trim()).filter(d => d !== '');
+                if (descriptions.length > 0) {
+                    descriptionHtml = '<ul>' + descriptions.map(d => `<li>${d}</li>`).join('') + '</ul>';
+                }
+            }
+
+            return `
+                <div class="item-description">
+                    <p class="item-title">${title}</p>
+                    <p class="item-subtitle">${subtitle}</p>
+                    ${descriptionHtml}
+                </div>
+            `;
+        } else if (isEducation && parts.length >= 3) {
+            // Specific formatting for education: Degree :: University :: Dates
+            const degree = parts[0] || '';
+            const university = parts[1] || '';
+            const dates = parts[2] || '';
+            return `
+                <div class="item-description">
+                    <strong><p class="item-title">${degree}</p></strong>
+                    <p class="item-subtitle">${university} | ${dates}</p>
+                </div>
+            `;
+        } else {
+            // Default simple paragraph for other items or when advanced format isn't fully met
+            return `<p>${item}</p>`;
+        }
+    }).join("");
+}
+
+
+// Education - Using the simpler, structured format: Degree :: University :: Dates
+document.getElementById("education").innerHTML = formatSectionItems(data.education, false, true);
+
+// Skills
+document.getElementById("skills").innerHTML =
+    (data.skills ? data.skills.split(",") : []) // Handle undefined data.skills
+    .map(s => s.trim()).filter(s => s !== '').map(s => `<li>${s}</li>`).join("");
+
+// Experience - Using advanced format
+document.getElementById("experience").innerHTML = formatSectionItems(data.experience, true);
+
+// Projects - Using advanced format
+document.getElementById("projects").innerHTML = formatSectionItems(data.projects, true);
+</script>
+
+</body>
+</html>

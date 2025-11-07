@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --primary-color: #0F2940; /* Dark blue */
+        --accent-color: #3f87c9; /* Lighter blue */
+        --text-color: #333;
+        --light-gray: #f9f9f9;
+        --border-color: #ddd;
+    }
+
+    body {
+        font-family: 'Roboto', sans-serif;
+        background: var(--light-gray);
+        padding: 30px;
+        color: var(--text-color);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        box-sizing: border-box;
+    }
+
+    .form-box {
+        width: 100%;
+        max-width: 600px; /* Slightly wider form for more complex inputs */
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        box-sizing: border-box;
+    }
+
+    .form-box h2 {
+        text-align: center;
+        margin-top: 0;
+        margin-bottom: 25px;
+        color: var(--primary-color);
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 1.8em;
+    }
+
+    label {
+        font-weight: 600;
+        display: block;
+        margin-top: 15px;
+        margin-bottom: 5px;
+        color: var(--primary-color);
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.95em;
+    }
+    label span {
+        font-size: 0.8em;
+        font-weight: 400;
+        color: #777;
+        margin-left: 5px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="file"],
+    textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        box-sizing: border-box;
+        font-family: 'Roboto', sans-serif;
+        font-size: 1em;
+        transition: border-color 0.2s ease-in-out;
+    }
+
+    input:focus, textarea:focus {
+        border-color: var(--accent-color);
+        outline: none;
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 70px;
+    }
+
+    input[type="file"] {
+        padding: 8px;
+    }
+
+    /* Styles for dynamic sections */
+    .dynamic-section-wrapper {
+        border: 1px dashed var(--border-color);
+        padding: 15px;
+        margin-top: 15px;
+        border-radius: 8px;
+        background-color: var(--light-gray);
+    }
+    .dynamic-section-wrapper .section-item {
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    .dynamic-section-wrapper .section-item:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+    .dynamic-section-wrapper .section-item input,
+    .dynamic-section-wrapper .section-item textarea {
+        margin-bottom: 10px;
+    }
+    .add-item-btn {
+        width: auto;
+        padding: 8px 15px;
+        font-size: 0.9em;
+        margin-top: 10px;
+        background-color: #28a745; /* Green for add buttons */
+    }
+    .add-item-btn:hover {
+        background-color: #218838;
+    }
+    .remove-item-btn {
+        background-color: #dc3545; /* Red for remove buttons */
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 5px 10px;
+        font-size: 0.8em;
+        cursor: pointer;
+        float: right;
+        margin-top: 5px;
+    }
+    .remove-item-btn:hover {
+        background-color: #c82333;
+    }
+    .clear {
+        clear: both;
+    }
+
+    button.generate-btn { /* Specific style for the main generate button */
+        width: 100%;
+        margin-top: 25px;
+        padding: 14px;
+        font-size: 17px;
+        background: var(--accent-color);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-family: 'Montserrat', sans-serif;
+        transition: background-color 0.2s ease-in-out;
+    }
+
+    button.generate-btn:hover {
+        background: var(--primary-color);
+    }
+
+    /* Responsive adjustments for smaller screens */
+    @media (max-width: 600px) {
+        body {
+            padding: 15px;
+            align-items: flex-start;
+        }
+        .form-box {
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .form-box h2 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="form-box">
+    <h2>Resume Generator</h2>
+
+    <label for="full_name">Full Name</label>
+    <input type="text" id="full_name">
+
+    <label for="title">Title <span>(e.g., Software Engineer)</span></label>
+    <input type="text" id="title">
+
+    <label for="photo">Photo <span>(Optional)</span></label>
+    <input type="file" id="photo" accept="image/*">
+
+    <label for="phone">Phone</label>
+    <input type="text" id="phone">
+
+    <label for="email">Email</label>
+    <input type="email" id="email">
+
+    <label for="location">Location <span>(e.g., New York, NY)</span></label>
+    <input type="text" id="location">
+
+    <label for="summary">Summary</label>
+    <textarea id="summary" rows="4"></textarea>
+
+    <label>Education</label>
+    <div id="education-fields" class="dynamic-section-wrapper">
+        <!-- Education items will be added here -->
+    </div>
+    <button type="button" class="add-item-btn" onclick="addEducationField()">Add Education</button>
+
+    <label for="skills">Skills <span>(comma separated)</span></label>
+    <input type="text" id="skills">
+
+    <label>Work Experience</label>
+    <div id="experience-fields" class="dynamic-section-wrapper">
+        <!-- Experience items will be added here -->
+    </div>
+    <button type="button" class="add-item-btn" onclick="addExperienceField()">Add Experience</button>
+
+    <label>Projects</label>
+    <div id="projects-fields" class="dynamic-section-wrapper">
+        <!-- Project items will be added here -->
+    </div>
+    <button type="button" class="add-item-btn" onclick="addProjectField()">Add Project</button>
+
+    <button type="button" class="generate-btn" onclick="openResume()">Generate Resume</button>
+</div>
+
+<script>
+// Function to generate unique IDs for new elements
+let educationCounter = 0;
+let experienceCounter = 0;
+let projectCounter = 0;
+
+function removeField(button) {
+    button.closest('.section-item').remove();
+}
+
+function addEducationField() {
+    educationCounter++;
+    const container = document.getElementById('education-fields');
+    const newItem = document.createElement('div');
+    newItem.classList.add('section-item');
+    newItem.innerHTML = `
+        <button type="button" class="remove-item-btn" onclick="removeField(this)">Remove</button>
+        <label>Degree</label>
+        <input type="text" id="education-degree-${educationCounter}" class="education-degree" placeholder="B.S. in Computer Science">
+        <label>University</label>
+        <input type="text" id="education-university-${educationCounter}" class="education-university" placeholder="State University">
+        <label>Dates</label>
+        <input type="text" id="education-dates-${educationCounter}" class="education-dates" placeholder="2018-2022">
+        <div class="clear"></div>
+    `;
+    container.appendChild(newItem);
+}
+
+function addExperienceField() {
+    experienceCounter++;
+    const container = document.getElementById('experience-fields');
+    const newItem = document.createElement('div');
+    newItem.classList.add('section-item');
+    newItem.innerHTML = `
+        <button type="button" class="remove-item-btn" onclick="removeField(this)">Remove</button>
+        <label>Job Title</label>
+        <input type="text" id="experience-title-${experienceCounter}" class="experience-title" placeholder="Lead Developer">
+        <label>Company</label>
+        <input type="text" id="experience-company-${experienceCounter}" class="experience-company" placeholder="Innovate Corp">
+        <label>Dates</label>
+        <input type="text" id="experience-dates-${experienceCounter}" class="experience-dates" placeholder="2022-Present">
+        <label>Responsibilities <span>(Use ; for bullet points)</span></label>
+        <textarea id="experience-responsibilities-${experienceCounter}" class="experience-responsibilities" rows="3" placeholder="Led team of 5;Developed scalable APIs;Implemented CI/CD pipelines"></textarea>
+        <div class="clear"></div>
+    `;
+    container.appendChild(newItem);
+}
+
+function addProjectField() {
+    projectCounter++;
+    const container = document.getElementById('projects-fields');
+    const newItem = document.createElement('div');
+    newItem.classList.add('section-item');
+    newItem.innerHTML = `
+        <button type="button" class="remove-item-btn" onclick="removeField(this)">Remove</button>
+        <label>Project Name</label>
+        <input type="text" id="project-name-${projectCounter}" class="project-name" placeholder="E-commerce Platform">
+        <label>Technologies</label>
+        <input type="text" id="project-tech-${projectCounter}" class="project-tech" placeholder="React, Node.js, MongoDB">
+        <label>Description <span>(Use ; for bullet points)</span></label>
+        <textarea id="project-description-${projectCounter}" class="project-description" rows="3" placeholder="Developed full-stack e-commerce solution with user authentication and payment integration"></textarea>
+        <div class="clear"></div>
+    `;
+    container.appendChild(newItem);
+}
+
+// Add initial fields when the page loads
+document.addEventListener('DOMContentLoaded', () => {
+    addEducationField();
+    addExperienceField();
+    addProjectField();
+});
+
+
+// Convert uploaded image to Base64
+function getPhoto(callback) {
+    const file = document.getElementById("photo").files[0];
+    if (!file) return callback("");
+
+    const reader = new FileReader();
+    reader.onload = e => callback(e.target.result);
+    reader.readAsDataURL(file);
+}
+
+function openResume() {
+    getPhoto(function(photoBase64) {
+        const educationData = [];
+        document.querySelectorAll('#education-fields .section-item').forEach(item => {
+            const degree = item.querySelector('.education-degree').value;
+            const university = item.querySelector('.education-university').value;
+            const dates = item.querySelector('.education-dates').value;
+            if (degree && university && dates) {
+                educationData.push(`${degree} :: ${university} :: ${dates}`);
+            }
+        });
+
+        const experienceData = [];
+        document.querySelectorAll('#experience-fields .section-item').forEach(item => {
+            const title = item.querySelector('.experience-title').value;
+            const company = item.querySelector('.experience-company').value;
+            const dates = item.querySelector('.experience-dates').value;
+            const responsibilities = item.querySelector('.experience-responsibilities').value;
+            if (title && company && dates) {
+                experienceData.push(`${title} :: ${company} :: ${dates} :: ${responsibilities}`);
+            }
+        });
+
+        const projectData = [];
+        document.querySelectorAll('#projects-fields .section-item').forEach(item => {
+            const name = item.querySelector('.project-name').value;
+            const tech = item.querySelector('.project-tech').value;
+            const description = item.querySelector('.project-description').value;
+            if (name && tech && description) {
+                projectData.push(`${name} :: ${tech} :: ${description}`);
+            }
+        });
+
+        const data = {
+            full_name: document.getElementById("full_name").value,
+            title: document.getElementById("title").value,
+            phone: document.getElementById("phone").value,
+            email: document.getElementById("email").value,
+            location: document.getElementById("location").value,
+            summary: document.getElementById("summary").value,
+            education: educationData.join(" | "),
+            skills: document.getElementById("skills").value,
+            experience: experienceData.join(" | "),
+            projects: projectData.join(" | ")
+            // !!! REMOVE photo from here
+        };
+
+        // Store the main resume data in localStorage
+        localStorage.setItem("resumeData", JSON.stringify(data));
+        // Store the photo separately (it might be very large)
+        if (photoBase64) {
+            localStorage.setItem("resumePhoto", photoBase64);
+        } else {
+            localStorage.removeItem("resumePhoto"); // Clear previous photo if none selected
+        }
+
+
+        // Open the resume.html without passing the photo in the URL
+        window.open("resume.html", "_blank"); // No query parameter needed for data
+    });
+}
+</script>
+
+</body>
+</html>
